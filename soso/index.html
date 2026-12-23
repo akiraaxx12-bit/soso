@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year! 🎄✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Snowfall / sparkles / confetti canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Audio elements -->
+  <audio id="xmas-audio" src="christmas_bg.mp3" preload="auto" loop></audio>
+  <audio id="wrong-audio" src="wrong.mp3" preload="auto"></audio>
+  <audio id="music-audio" src="call_out_my_name.mp3" preload="auto" loop></audio>
+
+  <!-- =========================================================
+       STEP 0: WELCOME / ENTER NAME GATE
+       ========================================================= -->
+  <div id="name-gate" class="name-gate is-active" dir="ltr" lang="en" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="name-gate-backdrop" aria-hidden="true"></div>
+    <form id="name-gate-form" class="name-gate-card glass-card" autocomplete="off">
+      <div class="gate-icon" aria-hidden="true">🎁</div>
+      <h1 id="gate-title" class="gate-title">Welcome, type your name</h1>
+      <div class="gate-input-wrap">
+        <input
+          type="text"
+          id="visitor-name-input"
+          class="gate-input"
+          placeholder="Your name..."
+          maxlength="32"
+          enterkeyhint="go"
+          autocomplete="off"
+        />
+        <button type="submit" id="gate-submit-btn" class="gate-submit-btn">
+          <span>Enter</span>
+          <span aria-hidden="true">🎄</span>
+        </button>
+      </div>
+      <p id="gate-error" class="gate-error" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: CHRISTMAS SCENE + HORIZONTAL QUIZ (Arabic RTL)
+       ========================================================= -->
+  <section
+    id="view-quiz"
+    class="view view-quiz is-active"
+    dir="rtl"
+    lang="ar"
+    aria-label="الاختبار السري"
+  >
+    <!-- Christmas night background with tree & Santa -->
+    <div class="xmas-scene" aria-hidden="true">
+      <div class="xmas-sky"></div>
+
+      <!-- Subtle translucent Aurora Borealis behind moon & tree -->
+      <div class="xmas-aurora">
+        <span class="aurora-ribbon a1"></span>
+        <span class="aurora-ribbon a2"></span>
+      </div>
+
+      <div class="xmas-stars"></div>
+      <div class="xmas-moon"></div>
+      <div class="xmas-bokeh">
+        <span class="bokeh b1"></span>
+        <span class="bokeh b2"></span>
+        <span class="bokeh b3"></span>
+        <span class="bokeh b4"></span>
+      </div>
+
+      <!-- Hanging warm String Lights across the top sky -->
+      <svg class="string-lights" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sBulbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+            <stop offset="32%" stop-color="#fde047" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <!-- Scalloped wire -->
+        <path
+          d="M-10 12 Q180 78 360 18 Q540 82 720 22 Q900 84 1080 18 Q1260 80 1450 14"
+          stroke="rgba(30, 41, 59, 0.85)"
+          stroke-width="2.6"
+          fill="none"
+        />
+        <!-- Warm glowing bulbs along the curve -->
+        <g class="s-bulb sl1"><circle cx="60" cy="36" r="24" fill="url(#sBulbGlow)" /><rect x="57" y="29" width="6" height="5" rx="1" fill="#334155" /><circle cx="60" cy="39" r="5" fill="#fef3c7" /></g>
+        <g class="s-bulb sl2"><circle cx="145" cy="48" r="24" fill="url(#sBulbGlow)" /><rect x="142" y="41" width="6" height="5" rx="1" fill="#334155" /><circle cx="145" cy="51" r="5" fill="#fde68a" /></g>
+        <g class="s-bulb sl3"><circle cx="240" cy="44" r="24" fill="url(#sBulbGlow)" /><rect x="237" y="37" width="6" height="5" rx="1" fill="#334155" /><circle cx="240" cy="47" r="5" fill="#fef9c3" /></g>
+        <g class="s-bulb sl1"><circle cx="330" cy="24" r="22" fill="url(#sBulbGlow)" /><rect x="327" y="17" width="6" height="5" rx="1" fill="#334155" /><circle cx="330" cy="27" r="4.8" fill="#fde047" /></g>
+        <g class="s-bulb sl2"><circle cx="435" cy="46" r="24" fill="url(#sBulbGlow)" /><rect x="432" y="39" width="6" height="5" rx="1" fill="#334155" /><circle cx="435" cy="49" r="5" fill="#fef3c7" /></g>
+        <g class="s-bulb sl3"><circle cx="535" cy="52" r="26" fill="url(#sBulbGlow)" /><rect x="532" y="45" width="6" height="5" rx="1" fill="#334155" /><circle cx="535" cy="55" r="5.2" fill="#fde68a" /></g>
+        <g class="s-bulb sl1"><circle cx="635" cy="42" r="24" fill="url(#sBulbGlow)" /><rect x="632" y="35" width="6" height="5" rx="1" fill="#334155" /><circle cx="635" cy="45" r="5" fill="#fef9c3" /></g>
+        <g class="s-bulb sl2"><circle cx="720" cy="22" r="22" fill="url(#sBulbGlow)" /><rect x="717" y="15" width="6" height="5" rx="1" fill="#334155" /><circle cx="720" cy="25" r="4.8" fill="#fde047" /></g>
+        <g class="s-bulb sl3"><circle cx="815" cy="44" r="24" fill="url(#sBulbGlow)" /><rect x="812" y="37" width="6" height="5" rx="1" fill="#334155" /><circle cx="815" cy="47" r="5" fill="#fef3c7" /></g>
+        <g class="s-bulb sl1"><circle cx="910" cy="52" r="26" fill="url(#sBulbGlow)" /><rect x="907" y="45" width="6" height="5" rx="1" fill="#334155" /><circle cx="910" cy="55" r="5.2" fill="#fde68a" /></g>
+        <g class="s-bulb sl2"><circle cx="1010" cy="39" r="24" fill="url(#sBulbGlow)" /><rect x="1007" y="32" width="6" height="5" rx="1" fill="#334155" /><circle cx="1010" cy="42" r="5" fill="#fef9c3" /></g>
+        <g class="s-bulb sl3"><circle cx="1105" cy="24" r="22" fill="url(#sBulbGlow)" /><rect x="1102" y="17" width="6" height="5" rx="1" fill="#334155" /><circle cx="1105" cy="27" r="4.8" fill="#fde047" /></g>
+        <g class="s-bulb sl1"><circle cx="1200" cy="46" r="24" fill="url(#sBulbGlow)" /><rect x="1197" y="39" width="6" height="5" rx="1" fill="#334155" /><circle cx="1200" cy="49" r="5" fill="#fef3c7" /></g>
+        <g class="s-bulb sl2"><circle cx="1295" cy="48" r="24" fill="url(#sBulbGlow)" /><rect x="1292" y="41" width="6" height="5" rx="1" fill="#334155" /><circle cx="1295" cy="51" r="5" fill="#fde68a" /></g>
+        <g class="s-bulb sl3"><circle cx="1385" cy="32" r="24" fill="url(#sBulbGlow)" /><rect x="1382" y="25" width="6" height="5" rx="1" fill="#334155" /><circle cx="1385" cy="35" r="5" fill="#fef9c3" /></g>
+      </svg>
+
+      <!-- Back horizon snow hill + soft-focus parallax depth (small pines, reindeer, penguins) -->
+      <div class="snow-hill snow-hill-back"></div>
+
+      <div class="parallax-depth">
+        <!-- Distant left pines & reindeer silhouette -->
+        <div class="depth-group depth-left">
+          <svg class="depth-tree dt-1" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="114" width="12" height="26" fill="#1e293b" />
+            <path d="M50 48 L92 118 Q50 126 8 118 Z" fill="#0d3a2c" />
+            <path d="M50 26 L82 88 Q50 96 18 88 Z" fill="#114b38" />
+            <path d="M50 8 L72 58 Q50 64 28 58 Z" fill="#165e46" />
+          </svg>
+          <svg class="depth-tree dt-2" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="114" width="12" height="26" fill="#1e293b" />
+            <path d="M50 52 L90 120 Q50 128 10 120 Z" fill="#0b3026" />
+            <path d="M50 28 L80 90 Q50 98 20 90 Z" fill="#0f4232" />
+            <path d="M50 10 L70 58 Q50 64 30 58 Z" fill="#14543f" />
+          </svg>
+          <!-- Reindeer silhouette in the snowy distance -->
+          <svg class="depth-reindeer" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#1c2a3a">
+              <ellipse cx="72" cy="70" rx="28" ry="16" />
+              <path d="M90 66 L104 40 L114 44 L102 74 Z" />
+              <ellipse cx="112" cy="40" rx="11" ry="7" transform="rotate(-12 112 40)" />
+              <circle cx="122" cy="39" r="3" fill="#ef4444" opacity="0.88" />
+              <!-- Antlers -->
+              <path d="M107 34 L101 14 M103 24 L94 20 M103 19 L109 14 M111 33 L116 14 M114 23 L123 18" stroke="#1c2a3a" stroke-width="3" stroke-linecap="round" />
+              <!-- Legs -->
+              <rect x="50" y="78" width="5" height="32" rx="2.5" transform="rotate(6 50 78)" />
+              <rect x="60" y="80" width="5" height="30" rx="2.5" transform="rotate(-4 60 80)" />
+              <rect x="82" y="78" width="5" height="32" rx="2.5" transform="rotate(4 82 78)" />
+              <rect x="91" y="79" width="5" height="31" rx="2.5" transform="rotate(-7 91 79)" />
+              <ellipse cx="43" cy="64" rx="5" ry="3.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Distant right pines & penguins -->
+        <div class="depth-group depth-right">
+          <svg class="depth-tree dt-3" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="114" width="12" height="26" fill="#1e293b" />
+            <path d="M50 48 L92 118 Q50 126 8 118 Z" fill="#0d3a2c" />
+            <path d="M50 26 L82 88 Q50 96 18 88 Z" fill="#114b38" />
+            <path d="M50 8 L72 58 Q50 64 28 58 Z" fill="#165e46" />
+          </svg>
+          <svg class="depth-tree dt-4" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="114" width="12" height="26" fill="#1e293b" />
+            <path d="M50 52 L90 120 Q50 128 10 120 Z" fill="#0b3026" />
+            <path d="M50 28 L80 90 Q50 98 20 90 Z" fill="#0f4232" />
+            <path d="M50 10 L70 58 Q50 64 30 58 Z" fill="#14543f" />
+          </svg>
+          <!-- Cute distant penguin pair -->
+          <svg class="depth-penguins" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Big penguin -->
+            <g transform="translate(8, 8)">
+              <ellipse cx="22" cy="40" rx="15" ry="22" fill="#0f172a" />
+              <ellipse cx="22" cy="44" rx="9" ry="15" fill="#e2e8f0" />
+              <circle cx="22" cy="18" r="11" fill="#0f172a" />
+              <path d="M12 19 L5 22 L12 24 Z" fill="#f59e0b" />
+              <circle cx="19" cy="16" r="1.5" fill="#fff" />
+              <rect x="13" y="25" width="18" height="4" rx="2" fill="#dc2626" />
+              <ellipse cx="17" cy="62" rx="5" ry="2.5" fill="#f59e0b" />
+              <ellipse cx="27" cy="62" rx="5" ry="2.5" fill="#f59e0b" />
+            </g>
+            <!-- Small penguin -->
+            <g transform="translate(56, 22) scale(0.76)">
+              <ellipse cx="22" cy="40" rx="15" ry="22" fill="#0f172a" />
+              <ellipse cx="22" cy="44" rx="9" ry="15" fill="#e2e8f0" />
+              <circle cx="22" cy="18" r="11" fill="#0f172a" />
+              <path d="M12 19 L5 22 L12 24 Z" fill="#f59e0b" />
+              <circle cx="19" cy="16" r="1.5" fill="#fff" />
+              <ellipse cx="17" cy="62" rx="5" ry="2.5" fill="#f59e0b" />
+              <ellipse cx="27" cy="62" rx="5" ry="2.5" fill="#f59e0b" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Full-screen Giant Lush Christmas Tree -->
+      <div class="giant-tree-wrap">
+        <div class="tree-halo"></div>
+        <svg class="xmas-tree-svg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pineDeep" x1="400" y1="70" x2="400" y2="860" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14532d" />
+              <stop offset="55%" stop-color="#0a3b22" />
+              <stop offset="100%" stop-color="#042214" />
+            </linearGradient>
+            <linearGradient id="pineMid" x1="400" y1="60" x2="400" y2="820" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#16a34a" />
+              <stop offset="60%" stop-color="#15803d" />
+              <stop offset="100%" stop-color="#065f46" />
+            </linearGradient>
+            <linearGradient id="pineHighlight" x1="400" y1="80" x2="400" y2="700" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#15803d" stop-opacity="0.06" />
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="355" y1="780" x2="445" y2="780" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3b1808" />
+              <stop offset="50%" stop-color="#713f12" />
+              <stop offset="100%" stop-color="#2e1105" />
+            </linearGradient>
+            <linearGradient id="garlandGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="50%" stop-color="#fef08a" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="28%" stop-color="#fef08a" stop-opacity="0.92" />
+              <stop offset="62%" stop-color="#f59e0b" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="ballRed" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fca5a5" />
+              <stop offset="40%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#7f1d1d" />
+            </radialGradient>
+            <radialGradient id="ballGold" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="42%" stop-color="#eab308" />
+              <stop offset="100%" stop-color="#854d0e" />
+            </radialGradient>
+            <radialGradient id="ballBlue" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#bae6fd" />
+              <stop offset="45%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0c4a6e" />
+            </radialGradient>
+            <radialGradient id="ballRose" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fbcfe8" />
+              <stop offset="45%" stop-color="#e11d48" />
+              <stop offset="100%" stop-color="#881337" />
+            </radialGradient>
+            <radialGradient id="lightGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef9c3" stop-opacity="1" />
+              <stop offset="45%" stop-color="#fde047" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Trunk & ground shadow -->
+          <ellipse cx="400" cy="872" rx="340" ry="30" fill="rgba(0,0,0,0.45)" />
+          <rect x="352" y="790" width="96" height="90" rx="10" fill="url(#trunkGrad)" />
+
+          <!-- Tier 6 (Widest bottom boughs filling screen width) -->
+          <path d="M400 540 L785 812 Q718 825 676 798 Q620 842 548 806 Q482 848 400 818 Q318 848 252 806 Q180 842 124 798 Q82 825 15 812 Z" fill="url(#pineDeep)" />
+          <path d="M400 545 L752 790 Q688 805 645 782 Q595 818 525 788 Q462 822 400 796 Q338 822 275 788 Q205 818 155 782 Q112 805 48 790 Z" fill="url(#pineMid)" />
+          <path d="M400 555 L685 758 Q560 790 400 770 Q240 790 115 758 Z" fill="url(#pineHighlight)" />
+
+          <!-- Tier 5 -->
+          <path d="M400 432 L725 692 Q660 706 620 680 Q568 720 505 688 Q452 722 400 698 Q348 722 295 688 Q232 720 180 680 Q140 706 75 692 Z" fill="url(#pineDeep)" />
+          <path d="M400 438 L692 670 Q630 686 588 662 Q538 696 480 672 Q440 696 400 678 Q360 696 320 672 Q262 696 212 662 Q170 686 108 670 Z" fill="url(#pineMid)" />
+          <path d="M400 448 L628 638 Q520 668 400 652 Q280 668 172 638 Z" fill="url(#pineHighlight)" />
+
+          <!-- Tier 4 -->
+          <path d="M400 326 L662 568 Q604 584 568 560 Q518 594 468 568 Q432 592 400 572 Q368 592 332 568 Q282 594 232 560 Q196 584 138 568 Z" fill="url(#pineDeep)" />
+          <path d="M400 332 L630 546 Q576 562 542 540 Q495 570 452 548 Q424 566 400 552 Q376 566 348 548 Q305 570 258 540 Q224 562 170 546 Z" fill="url(#pineMid)" />
+          <path d="M400 342 L572 518 Q488 544 400 532 Q312 544 228 518 Z" fill="url(#pineHighlight)" />
+
+          <!-- Tier 3 -->
+          <path d="M400 226 L598 446 Q548 462 516 438 Q476 468 438 444 Q418 460 400 446 Q382 460 362 444 Q324 468 284 438 Q252 462 202 446 Z" fill="url(#pineDeep)" />
+          <path d="M400 232 L568 424 Q522 440 494 420 Q458 446 426 426 Q412 438 400 428 Q388 438 374 426 Q342 446 306 420 Q278 440 232 424 Z" fill="url(#pineMid)" />
+          <path d="M400 242 L518 398 Q462 422 400 412 Q338 422 282 398 Z" fill="url(#pineHighlight)" />
+
+          <!-- Tier 2 -->
+          <path d="M400 140 L534 328 Q494 344 466 322 Q434 346 400 326 Q366 346 334 322 Q306 344 266 328 Z" fill="url(#pineDeep)" />
+          <path d="M400 146 L508 308 Q472 324 446 304 Q420 324 400 308 Q380 324 354 304 Q328 324 292 308 Z" fill="url(#pineMid)" />
+          <path d="M400 156 L468 286 Q435 304 400 296 Q365 304 332 286 Z" fill="url(#pineHighlight)" />
+
+          <!-- Tier 1 (Top crown) -->
+          <path d="M400 72 L478 214 Q444 228 400 212 Q356 228 322 214 Z" fill="url(#pineDeep)" />
+          <path d="M400 78 L458 196 Q430 210 400 198 Q370 210 342 196 Z" fill="url(#pineMid)" />
+
+          <!-- Soft snow frosting on branch ridges -->
+          <g stroke="rgba(241,245,249,0.52)" stroke-linecap="round" fill="none">
+            <path d="M332 212 Q366 222 400 212 Q434 222 468 212" stroke-width="5" />
+            <path d="M278 324 Q336 338 400 326 Q464 338 522 324" stroke-width="6" />
+            <path d="M214 442 Q298 458 400 444 Q502 458 586 442" stroke-width="7" />
+            <path d="M150 564 Q266 584 400 570 Q534 584 650 564" stroke-width="8" />
+            <path d="M90 688 Q232 710 400 694 Q568 710 710 688" stroke-width="8" />
+            <path d="M35 806 Q205 832 400 812 Q595 832 765 806" stroke-width="9" />
+          </g>
+
+          <!-- Sweeping Golden Garlands -->
+          <g fill="none" stroke="url(#garlandGold)" stroke-linecap="round">
+            <path d="M342 184 Q400 218 462 178" stroke-width="5" opacity="0.92" />
+            <path d="M294 294 Q400 342 508 282" stroke-width="6" opacity="0.92" />
+            <path d="M236 408 Q400 470 566 392" stroke-width="7" opacity="0.9" />
+            <path d="M174 522 Q400 598 628 504" stroke-width="8" opacity="0.9" />
+            <path d="M114 636 Q400 726 688 618" stroke-width="9" opacity="0.88" />
+            <path d="M62 746 Q400 848 738 728" stroke-width="10" opacity="0.86" />
+          </g>
+
+          <!-- Glossy Glass Ornaments (Baubles) -->
+          <g>
+            <!-- Top -->
+            <circle cx="378" cy="176" r="11" fill="url(#ballRed)" />
+            <circle cx="426" cy="184" r="10" fill="url(#ballGold)" />
+            <!-- Tier 2 -->
+            <circle cx="338" cy="276" r="13" fill="url(#ballGold)" />
+            <circle cx="392" cy="264" r="12" fill="url(#ballBlue)" />
+            <circle cx="458" cy="284" r="14" fill="url(#ballRose)" />
+            <!-- Tier 3 -->
+            <circle cx="288" cy="390" r="15" fill="url(#ballRed)" />
+            <circle cx="352" cy="378" r="14" fill="url(#ballGold)" />
+            <circle cx="448" cy="394" r="15" fill="url(#ballBlue)" />
+            <circle cx="516" cy="382" r="14" fill="url(#ballRed)" />
+            <!-- Tier 4 -->
+            <circle cx="222" cy="512" r="17" fill="url(#ballGold)" />
+            <circle cx="296" cy="496" r="16" fill="url(#ballRose)" />
+            <circle cx="508" cy="508" r="17" fill="url(#ballRed)" />
+            <circle cx="584" cy="494" r="16" fill="url(#ballGold)" />
+            <!-- Tier 5 -->
+            <circle cx="152" cy="632" r="18" fill="url(#ballRed)" />
+            <circle cx="238" cy="616" r="17" fill="url(#ballBlue)" />
+            <circle cx="556" cy="628" r="18" fill="url(#ballGold)" />
+            <circle cx="648" cy="612" r="18" fill="url(#ballRose)" />
+            <!-- Tier 6 -->
+            <circle cx="96" cy="748" r="20" fill="url(#ballGold)" />
+            <circle cx="188" cy="738" r="19" fill="url(#ballRed)" />
+            <circle cx="278" cy="756" r="18" fill="url(#ballRose)" />
+            <circle cx="526" cy="754" r="19" fill="url(#ballBlue)" />
+            <circle cx="614" cy="734" r="20" fill="url(#ballRed)" />
+            <circle cx="708" cy="748" r="20" fill="url(#ballGold)" />
+          </g>
+
+          <!-- Warm Twinkling Fairy Lights with Glows -->
+          <g class="fairy-lights">
+            <g class="tree-light l1"><circle cx="400" cy="148" r="18" fill="url(#lightGlow)" /><circle cx="400" cy="148" r="5" fill="#fffbeb" /></g>
+            <g class="tree-light l2"><circle cx="364" cy="236" r="18" fill="url(#lightGlow)" /><circle cx="364" cy="236" r="5" fill="#fef08a" /></g>
+            <g class="tree-light l3"><circle cx="446" cy="242" r="18" fill="url(#lightGlow)" /><circle cx="446" cy="242" r="5" fill="#fca5a5" /></g>
+            <g class="tree-light l4"><circle cx="308" cy="346" r="20" fill="url(#lightGlow)" /><circle cx="308" cy="346" r="5.5" fill="#fffbeb" /></g>
+            <g class="tree-light l1"><circle cx="402" cy="336" r="20" fill="url(#lightGlow)" /><circle cx="402" cy="336" r="5.5" fill="#bae6fd" /></g>
+            <g class="tree-light l2"><circle cx="496" cy="348" r="20" fill="url(#lightGlow)" /><circle cx="496" cy="348" r="5.5" fill="#fef08a" /></g>
+            <g class="tree-light l3"><circle cx="246" cy="456" r="22" fill="url(#lightGlow)" /><circle cx="246" cy="456" r="6" fill="#fef08a" /></g>
+            <g class="tree-light l4"><circle cx="328" cy="442" r="20" fill="url(#lightGlow)" /><circle cx="328" cy="442" r="5.5" fill="#fca5a5" /></g>
+            <g class="tree-light l1"><circle cx="482" cy="454" r="22" fill="url(#lightGlow)" /><circle cx="482" cy="454" r="6" fill="#fffbeb" /></g>
+            <g class="tree-light l2"><circle cx="566" cy="444" r="20" fill="url(#lightGlow)" /><circle cx="566" cy="444" r="5.5" fill="#bae6fd" /></g>
+            <g class="tree-light l3"><circle cx="182" cy="574" r="24" fill="url(#lightGlow)" /><circle cx="182" cy="574" r="6.5" fill="#fffbeb" /></g>
+            <g class="tree-light l4"><circle cx="272" cy="566" r="22" fill="url(#lightGlow)" /><circle cx="272" cy="566" r="6" fill="#fef08a" /></g>
+            <g class="tree-light l1"><circle cx="536" cy="572" r="24" fill="url(#lightGlow)" /><circle cx="536" cy="572" r="6.5" fill="#fca5a5" /></g>
+            <g class="tree-light l2"><circle cx="628" cy="562" r="22" fill="url(#lightGlow)" /><circle cx="628" cy="562" r="6" fill="#fef08a" /></g>
+            <g class="tree-light l3"><circle cx="122" cy="692" r="24" fill="url(#lightGlow)" /><circle cx="122" cy="692" r="6.5" fill="#fef08a" /></g>
+            <g class="tree-light l4"><circle cx="218" cy="676" r="24" fill="url(#lightGlow)" /><circle cx="218" cy="676" r="6.5" fill="#bae6fd" /></g>
+            <g class="tree-light l1"><circle cx="588" cy="686" r="24" fill="url(#lightGlow)" /><circle cx="588" cy="686" r="6.5" fill="#fffbeb" /></g>
+            <g class="tree-light l2"><circle cx="688" cy="676" r="24" fill="url(#lightGlow)" /><circle cx="688" cy="676" r="6.5" fill="#fca5a5" /></g>
+            <g class="tree-light l3"><circle cx="64" cy="788" r="24" fill="url(#lightGlow)" /><circle cx="64" cy="788" r="6.5" fill="#fffbeb" /></g>
+            <g class="tree-light l4"><circle cx="152" cy="776" r="24" fill="url(#lightGlow)" /><circle cx="152" cy="776" r="6.5" fill="#fef08a" /></g>
+            <g class="tree-light l1"><circle cx="654" cy="778" r="24" fill="url(#lightGlow)" /><circle cx="654" cy="778" r="6.5" fill="#fef08a" /></g>
+            <g class="tree-light l2"><circle cx="742" cy="786" r="24" fill="url(#lightGlow)" /><circle cx="742" cy="786" r="6.5" fill="#bae6fd" /></g>
+          </g>
+
+          <!-- Radiant Star Topper -->
+          <g class="star-group">
+            <circle cx="400" cy="72" r="88" fill="url(#starGlow)" class="star-halo" />
+            <path
+              d="M400 18 L414.5 55.5 L455 57.5 L423.5 83 L434 122 L400 99.5 L366 122 L376.5 83 L345 57.5 L385.5 55.5 Z"
+              fill="#fde047"
+              stroke="#fefce8"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Foreground snowy ground -->
+      <div class="snow-hill snow-hill-front"></div>
+
+      <!-- Rustic wooden fence & North Pole signpost in corner -->
+      <div class="north-pole-corner">
+        <svg class="wood-fence-svg" viewBox="0 0 210 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <!-- Horizontal rails -->
+            <rect x="6" y="42" width="180" height="10" rx="3" fill="#5c3317" />
+            <rect x="6" y="68" width="180" height="10" rx="3" fill="#4a2810" />
+            <!-- Posts -->
+            <rect x="18" y="24" width="15" height="86" rx="3" fill="#6b3e1f" />
+            <rect x="74" y="28" width="15" height="82" rx="3" fill="#5e3418" />
+            <rect x="130" y="26" width="15" height="84" rx="3" fill="#6b3e1f" />
+            <!-- Snow caps on fence -->
+            <path d="M16 26 Q25 18 35 26" fill="#f1f5f9" />
+            <path d="M72 30 Q81 22 91 30" fill="#f1f5f9" />
+            <path d="M128 28 Q137 20 147 28" fill="#f1f5f9" />
+            <path d="M20 42 Q85 37 150 42" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round" opacity="0.88" />
+          </g>
+        </svg>
+
+        <div class="north-pole-post">
+          <div class="np-snowcap"></div>
+          <div class="np-sign" dir="ltr">NORTH POLE</div>
+        </div>
+      </div>
+
+      <!-- Centered Foreground: Santa standing grounded IN FRONT of the tree + scattered red & gold gifts -->
+      <div class="xmas-stage">
+        <div class="santa-hero">
+          <div class="santa-shadow"></div>
+          <img src="santa.png" alt="Santa holding a gift" class="santa-img" id="santa-img" />
+        </div>
+
+        <!-- Scattered red, gold & festive gifts at the base of the tree -->
+        <div class="gifts-pile" aria-hidden="true">
+          <div class="p-gift pg-back-l"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-back-r"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-1 is-shimmer"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-2"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-3 is-shimmer"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-4"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-5 is-shimmer"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-6"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-7 is-shimmer"><span class="pg-bow"></span></div>
+          <div class="p-gift pg-8"><span class="pg-bow"></span></div>
+        </div>
+      </div>
+
+      <div class="xmas-vignette"></div>
+      <!-- Soft bottom scrim reducing contrast/clutter behind quiz card edges -->
+      <div class="card-backdrop-scrim"></div>
+    </div>
+
+    <!-- Top bar: personalized greeting + soft Christmas music toggle -->
+    <header class="quiz-topbar">
+      <div class="quiz-badge">
+        <span>🎄</span>
+        <span id="welcome-badge-text">اختبار نهاية السنة</span>
+        <span>✨</span>
+      </div>
+      <button type="button" id="xmas-audio-toggle" class="audio-pill" aria-label="تشغيل أو كتم موسيقى الكريسمس">
+        <span class="audio-pill-icon" id="xmas-audio-icon">🔊</span>
+        <span class="audio-pill-label" id="xmas-audio-label">موسيقى</span>
+      </button>
+    </header>
+
+    <!-- Horizontal Quiz Card anchored cleanly at the bottom -->
+    <main class="quiz-shell">
+      <div id="quiz-card" class="quiz-card glass-card">
+        <div class="quiz-header-row">
+          <div class="quiz-progress-meta">
+            <div class="progress-dots" id="progress-dots" aria-label="تقدم الاختبار">
+              <span class="dot is-current"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span class="question-counter" id="question-counter">السؤال 1 من 3</span>
+          </div>
+          <h1 id="question-text" class="question-text"></h1>
+        </div>
+
+        <div id="question-stage" class="question-stage">
+          <div id="options-list" class="options-list" role="group" aria-labelledby="question-text"></div>
+
+          <!-- Q3 special text input box -->
+          <form id="secret-answer-form" class="secret-form" hidden autocomplete="off">
+            <label for="secret-answer-input" class="secret-label">
+              اذا من هو اسم المغني المفضل لديه
+            </label>
+            <div class="secret-input-group">
+              <input
+                type="text"
+                id="secret-answer-input"
+                class="secret-input"
+                placeholder="اكتب الإجابة هنا..."
+                enterkeyhint="done"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="submit" id="secret-submit-btn" class="secret-submit-btn">
+                تأكيد
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       MINI-GAME: BATMAN GIFT CATCHER (Between Q3 & Gift Transition)
+       ========================================================= -->
+  <div id="catcher-game" class="catcher-game" dir="rtl" lang="ar" aria-hidden="true" role="dialog" aria-label="لعبة حاول تمسك الهدايا">
+    <!-- Compact Top HUD -->
+    <header id="catcher-hud" class="catcher-hud">
+      <div class="hud-stats">
+        <div id="catcher-score-pill" class="hud-pill hud-score" aria-live="polite">
+          <span aria-hidden="true">🎁</span>
+          <span><strong id="catcher-score">0</strong> / 5</span>
+        </div>
+        <div id="catcher-timer-pill" class="hud-pill hud-timer" aria-live="polite">
+          <span aria-hidden="true">⏱</span>
+          <span><strong id="catcher-timer">20</strong>s</span>
+        </div>
+      </div>
+      <button type="button" id="catcher-skip-btn" class="catcher-skip-btn">
+        تخطي الهدية
+      </button>
+    </header>
+
+    <div class="catcher-prompt">
+      <span>حاول تمسك الهدايا</span>
+    </div>
+
+    <!-- Full-screen falling items playfield -->
+    <div id="catcher-field" class="catcher-field"></div>
+
+    <!-- Brief win flash banner -->
+    <div id="catcher-win-banner" class="catcher-win-banner" hidden>
+      <p class="win-title" dir="ltr">you did it</p>
+    </div>
+
+    <!-- Timeout fallback card -->
+    <div id="catcher-result" class="catcher-result" hidden>
+      <div class="catcher-result-card glass-card">
+        <div class="result-emoji" aria-hidden="true">😅</div>
+        <h2 class="result-title">خلص الوقت!</h2>
+        <p id="catcher-result-text" class="result-text">جمعت 0 من 5 هدايا</p>
+        <div class="result-actions">
+          <button type="button" id="catcher-retry-btn" class="result-btn result-btn-primary">
+            حاول مرة ثانية
+          </button>
+          <button type="button" id="catcher-open-btn" class="result-btn result-btn-secondary">
+            افتح الهدية مباشرة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GIFT BOX ZOOM-IN TRANSITION OVERLAY
+       ========================================================= -->
+  <div id="gift-transition" class="gift-transition" dir="ltr" aria-hidden="true">
+    <div class="gift-flash"></div>
+    <div class="gift-scene" id="gift-scene">
+      <div class="gift-box-3d" id="gift-box-3d">
+        <!-- Bright inner glow revealed when lid opens -->
+        <div class="gift-inner-light"></div>
+        <!-- Lid -->
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span class="bow-loop bow-left"></span>
+            <span class="bow-loop bow-right"></span>
+            <span class="bow-knot"></span>
+          </div>
+          <div class="gift-lid-ribbon"></div>
+        </div>
+        <!-- Body -->
+        <div class="gift-body">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+          <span class="gift-tag" id="gift-tag">To Soulef</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: MESSAGE & SPINNING VINYL PLAYER (English LTR)
+       ========================================================= -->
+  <section
+    id="view-message"
+    class="view view-message"
+    dir="ltr"
+    lang="en"
+    aria-label="New Year Message and Music Player"
+    aria-hidden="true"
+  >
+    <div class="message-bg" aria-hidden="true">
+      <img src="the_weeknd_bg.jpg" alt="" class="message-bg-img" id="message-bg-img" />
+      <div class="message-bg-blur"></div>
+      <div class="message-bg-overlay"></div>
+    </div>
+
+    <!-- Outro cinematic darkening & subtle flash layers (near end of song) -->
+    <div id="outro-dim-layer" class="outro-dim-layer" aria-hidden="true"></div>
+    <div id="outro-flash-layer" class="outro-flash-layer" aria-hidden="true"></div>
+
+    <main class="message-shell">
+      <div class="message-layout">
+        <!-- Left / Top: Vinyl Record & Music Player -->
+        <div class="player-column">
+          <div class="vinyl-stage">
+            <div class="vinyl-ambient-glow" id="vinyl-glow" aria-hidden="true"></div>
+
+            <div class="vinyl-wrapper" id="vinyl-wrapper">
+              <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-sheen"></div>
+                <div class="vinyl-label">
+                  <div class="vinyl-label-fallback">
+                    <span>XO</span>
+                  </div>
+                  <img src="cover.jpg" alt="Album cover" class="vinyl-cover" id="vinyl-cover" />
+                  <div class="vinyl-spindle"></div>
+                </div>
+              </div>
+
+              <div class="tonearm" id="tonearm" aria-hidden="true">
+                <div class="tonearm-base"></div>
+                <div class="tonearm-arm">
+                  <div class="tonearm-head"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-card glass-card-dark">
+            <div class="track-info">
+              <div class="track-meta">
+                <span class="track-eyebrow">Now Playing</span>
+                <h2 class="track-title">Call Out My Name</h2>
+                <p class="track-artist">The Weeknd</p>
+              </div>
+              <button
+                type="button"
+                id="play-pause-btn"
+                class="play-pause-btn"
+                aria-label="Play or pause music"
+              >
+                <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                </svg>
+                <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4.5" height="14" rx="1.2" />
+                  <rect x="13.5" y="5" width="4.5" height="14" rx="1.2" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="progress-area">
+              <div class="range-track-wrap">
+                <input
+                  type="range"
+                  id="progress-slider"
+                  class="styled-slider progress-slider"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="0"
+                  aria-label="Track progress"
+                />
+              </div>
+              <div class="time-row">
+                <span id="current-time">0:00</span>
+                <span id="duration-time">0:00</span>
+              </div>
+            </div>
+
+            <div class="volume-area">
+              <input
+                type="range"
+                id="volume-slider"
+                class="styled-slider volume-slider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.85"
+                aria-label="Volume"
+              />
+              <button
+                type="button"
+                id="mute-btn"
+                class="mute-btn"
+                aria-label="Mute"
+                aria-pressed="false"
+                data-vol-state="high"
+              >
+                <svg class="icon icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <svg class="icon icon-vol-low" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <svg class="icon icon-vol-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+              </button>
+              <span class="volume-pct" id="volume-pct">85%</span>
+            </div>
+
+            <p class="autoplay-hint" id="autoplay-hint" hidden>
+              Tap play to start the song 🎧
+            </p>
+          </div>
+        </div>
+
+        <!-- Right / Bottom: Glassmorphism Message Card -->
+        <article class="letter-card glass-card-dark">
+          <div class="letter-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span id="letter-eyebrow-text">FOR SOULEF</span>
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <div class="letter-body">
+            <p>
+              As the year comes to an end, I just wanted to say how glad I am that I got to know you. I'm genuinely happy that our paths crossed, and I'm grateful for all the little moments, laughs, and conversations we've shared.
+            </p>
+            <p>
+              I hope the new year brings you nothing but happiness, success, good health, and countless beautiful memories. May you achieve everything you've been wishing for and find even more reasons to smile.
+            </p>
+            <p>
+              I'm looking forward to more memories, more laughs, and more adventures together. Here's to another year of friendship and good times!
+            </p>
+            <p class="letter-closing">Happy New Year! ❤️</p>
+          </div>
+        </article>
+      </div>
+
+      <footer class="message-footer">
+        <button type="button" id="back-to-quiz-btn" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back to Quiz</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Outro reply box revealed after the flash & darkening near end of song -->
+    <div id="reply-overlay" class="reply-overlay" dir="ltr" lang="en" aria-hidden="true" role="dialog" aria-labelledby="reply-title">
+      <form id="reply-form" class="reply-card glass-card-dark" autocomplete="off">
+        <button type="button" id="reply-close-btn" class="reply-close-btn" aria-label="Close message box">×</button>
+        <h2 id="reply-title" class="reply-title">Type your message dear</h2>
+        <textarea
+          id="reply-textarea"
+          class="reply-textarea"
+          rows="4"
+          maxlength="1000"
+          placeholder="Write your message here..."
+        ></textarea>
+        <div class="reply-actions">
+          <button type="submit" id="reply-send-btn" class="reply-send-btn">Save message ❤️</button>
+          <button type="button" id="reply-copy-btn" class="reply-copy-btn" hidden>Copy message</button>
+        </div>
+        <p id="reply-status" class="reply-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
